@@ -1,0 +1,48 @@
+{
+  "id": "BUG-003",
+  "title": "First Start task CTA does not navigate to entity-individual-info",
+  "description": "After signing in and landing on the Task Dashboard, clicking the first Start task CTA does not open the /entity-individual-info page. The browser remains on the dashboard instead.",
+  "url": "http://localhost:4173/",
+  "app_url": "http://localhost:4173/",
+  "expected_result": "After clicking the first Start task CTA from the Task Dashboard, the browser should load /entity-individual-info and display the 'Legal Entity & Individual Information' heading.",
+  "actual_result": "After clicking the first Start task CTA, the browser remains on the Task Dashboard page and the 'Task Dashboard' heading stays visible.",
+  "reproduction_steps": [
+    {
+      "action": "navigate",
+      "url": "http://localhost:4173/"
+    },
+    {
+      "action": "type",
+      "selector": "#username",
+      "target": "#username",
+      "value": "johndoe"
+    },
+    {
+      "action": "type",
+      "selector": "#password",
+      "target": "#password",
+      "value": "password123"
+    },
+    {
+      "action": "click",
+      "selector": "#sign-in-button",
+      "target": "#sign-in-button"
+    },
+    {
+      "action": "wait",
+      "selector": "h1:contains('Task Dashboard')",
+      "delay": 1000
+    },
+    {
+      "action": "click",
+      "selector": ".start-task-button:first-of-type",
+      "target": ".start-task-button:first-of-type",
+      "expected_result": "Should navigate to /entity-individual-info"
+    }
+  ],
+  "environment": {
+    "browser": "Chrome",
+    "os": "any",
+    "stack": "React + Router"
+  }
+}

@@ -1,0 +1,16 @@
+# PoC-specific dependencies
+
+# Agent framework
+langgraph>=0.0.20
+langchain>=0.1.0
+langchain-openai>=0.0.5
+langchain-anthropic>=0.1.0
+
+# Code beautification
+jsbeautifier>=1.14.0
+
+# Utilities
+python-dotenv>=1.0.0
+
+# Note: SQLite is built into Python, no need to install
+# Note: MCP client integration uses existing tools/browser_mcp_client.py

@@ -1,0 +1,22 @@
+{
+  "id": "BUG-001",
+  "title": "Reloading /dashboard shows a blank page",
+  "description": "In a React + Vite application, reloading the browser while already on /dashboard results in a blank white page instead of rendering the dashboard.",
+  "start_url": "http://localhost:3001/dashboard",
+  "expected_behavior": "Reloading /dashboard should either render the Dashboard page for an authenticated user or redirect unauthenticated users to a safe public route such as /.",
+  "actual_behavior": "Reloading /dashboard leaves the browser on /dashboard but renders a blank white page with no visible UI.",
+  "steps_to_reproduce": [
+    "Open the application and sign in with valid credentials.",
+    "Navigate to the Dashboard page at /dashboard.",
+    "Reload the browser while still on /dashboard."
+  ],
+  "instructions_for_agent": "Reproduce the blank page on /dashboard. Capture a screenshot and console output, then inspect the route guard and authentication state. Re-list scripts after each reload, read the compiled source to get exact line numbers, and use breakpoints instead of stale logpoints when needed.",
+  "issue_step": 3,
+  "environment": {
+    "browser": "Chrome",
+    "os": "any",
+    "app_stack": "React + Vite + Redux + React Router v6"
+  },
+  "priority": "high",
+  "reported_by": "debugging-prompt-example"
+}

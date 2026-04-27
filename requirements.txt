@@ -1,0 +1,36 @@
+# Bug Executor Sidecar Agent - Dependencies
+# ==========================================
+
+# Core LangGraph + LangChain
+langgraph>=0.3.0
+langchain>=0.3.0
+langchain-core>=0.3.0
+langchain-openai>=0.2.0
+langchain-anthropic>=0.3.0
+langchain-google-genai>=2.0.0
+
+# MCP ↔ LangChain bridge
+# Exposes any MCP server's tools as native LangChain BaseTool objects
+langchain-mcp-adapters>=0.1.0
+
+# GitHub Copilot SDK (for copilot provider)
+github-copilot-sdk>=0.2.0
+flask>=3.0.0
+
+# Configuration
+pydantic>=2.0.0
+pydantic-settings>=2.0.0
+python-dotenv>=1.0.0
+
+# Async file I/O
+aiofiles>=23.2.1
+
+# JSON schema validation (for bug report files)
+jsonschema>=4.23.0
+
+# CLI / output formatting
+rich>=13.0.0
+click>=8.1.0
+
+# Observability (Langfuse)
+langfuse>=2.0.0

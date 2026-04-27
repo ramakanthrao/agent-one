@@ -1,0 +1,32 @@
+{
+  "id": "BUG-002",
+  "title": "Protected dashboard reload enters blank-page redirect loop",
+  "description": "A protected /dashboard route renders a blank page after reload. The suspected failure mode is that authentication state resets on reload, ProtectedRoute redirects back to /dashboard, and React Router ends up in a circular redirect with no rendered output.",
+  "start_url": "http://localhost:3001/dashboard",
+  "expected_behavior": "When the app reloads on /dashboard, it should either rehydrate authentication state and render the dashboard or redirect unauthenticated users to the login or landing page.",
+  "actual_behavior": "The app remains at /dashboard after reload, but the page is blank and no dashboard UI appears.",
+  "steps_to_reproduce": [
+    "Launch the React app at http://localhost:3001.",
+    "Enter username 'johndoe'.",
+    "Enter password 'password123'.",
+    "Click Sign In.",
+    "Verify that the 'Task Dashboard' h1 is visible.",
+    "Reload the browser tab while still on /dashboard.",
+    "Observe that the page stays on /dashboard but renders a blank white screen."
+  ],
+  "instructions_for_agent": "Follow the narrated browser-debugging workflow from the prompt. First confirm the blank page with screenshot and console output. Then inspect AppRoutes or ProtectedRoute scripts, re-list scripts after every reload, read compiled source to obtain exact line numbers, blackbox framework scripts, set breakpoints around the authentication guard, inspect isAuthenticated and window.location.pathname, and confirm whether a circular redirect to /dashboard is occurring. Also verify whether Redux auth state resets on reload.",
+  "issue_step": 4,
+  "environment": {
+    "browser": "Chrome",
+    "os": "any",
+    "viewport": "1440x900",
+    "app_stack": "React + Vite + Redux + React Router v6"
+  },
+  "priority": "critical",
+  "reported_by": "reference-debug-session",
+  "suspected_components": [
+    "ProtectedRoute",
+    "AppRoutes",
+    "authSlice"
+  ]
+}

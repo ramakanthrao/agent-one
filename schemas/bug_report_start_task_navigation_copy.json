@@ -1,0 +1,27 @@
+{
+  "id": "BUG-003",
+  "title": "First Start task CTA does not navigate to entity-individual-info",
+  "description": "After signing in and landing on the Task Dashboard, clicking the first Start task CTA does not open the /entity-individual-info page. The browser remains on the dashboard instead.",
+  "start_url": "http://localhost:4173/",
+  "url": "http://localhost:4173/",
+  "expected_behavior": "After clicking the first Start task CTA from the Task Dashboard, the browser should load /entity-individual-info and display the 'Legal Entity & Individual Information' heading.",
+  "actual_behavior": "After clicking the first Start task CTA, the browser remains on the Task Dashboard page and the 'Task Dashboard' heading stays visible.",
+  "steps_to_reproduce": [
+    "Navigate to http://localhost:4173/.",
+    "Enter username 'johndoe'.",
+    "Enter password 'password123'.",
+    "Click Sign In.",
+    "Verify that the 'Task Dashboard' h1 is visible.",
+    "Click the first 'Start Task' CTA.",
+    "Observe that the browser does not load /entity-individual-info and remains on the Task Dashboard page."
+  ],
+  "instructions_for_agent": "Reproduce the navigation failure from login through the first 'Start Task' CTA. Confirm the dashboard is visible before the click, then capture a screenshot, console output, and network activity after the click. Be vigilant and evidence-based: separate observed facts from hypotheses, avoid assumptions, and cite exact code/runtime evidence for each root-cause claim. If evidence is incomplete, mark uncertainty clearly and lower confidence.",
+  "issue_step": 6,
+  "environment": {
+    "browser": "Chrome",
+    "os": "any",
+    "app_url_after_login": "http://localhost:4173/dashboard"
+  },
+  "priority": "high",
+  "reported_by": "manual-repro-example"
+}

@@ -1,0 +1,10 @@
+{
+  "servers": {
+    "chrome-devtools-mcp": {
+      "type": "stdio",
+      "command": "C:\\Users\\India\\AppData\\Roaming\\npm\\chrome-devtools-mcp.cmd",
+      "args": []
+    }
+  }
+}
+
